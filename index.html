@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALBERTO CLOCKS | Haute Horlogerie & Master Chronometers Since 1894</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#08090C', velvet: '#0E1117', gold: { DEFAULT: '#C9A96E', light: '#DFC592', dark: '#9E7F47' }, ivory: '#F4F1EA', silver: '#9CA3AF' },
+          fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+ <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased">
+  <div id="global-header"></div>
+  
+  <main class="min-h-screen page-fade-in">
+    <div class="relative min-h-[86vh] flex items-center overflow-hidden border-b border-gold/20">
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1920&q=85" alt="Alberto Clocks Tourbillon" class="w-full h-full object-cover opacity-45" onerror="handleImgFallback(this, 'Grand Complication')" />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/35 bg-velvet/80"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Maison Alberto Clocks &bull; Geneva</span></div>
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] text-ivory">Precision Woven <br /><span class="italic font-normal text-gold">Into Eternity</span></h1>
+          <p class="text-base sm:text-lg text-ivory/80 max-w-2xl leading-relaxed font-light">Since 1894, Alberto Clocks has united hand-finished Swiss mechanical calibers, architectural observatory clocks, and contemporary horological innovation.</p>
+          <div class="flex flex-wrap items-center gap-4 pt-2"><a href="pages/products.html" class="btn-gold px-8 py-4 rounded-lg text-xs">Explore Collection</a><a href="pages/about.html" class="btn-outline-gold px-8 py-4 rounded-lg text-xs">Discover More</a></div>
+        </div>
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-4 border border-gold/30 bg-velvet/60 flex items-center justify-center">
+            <svg viewBox="0 0 300 300" class="w-full h-full">
+              <circle cx="150" cy="150" r="144" fill="#C9A96E" /><circle cx="150" cy="150" r="136" fill="#0B0E14" stroke="#C9A96E" />
+              <g fill="#C9A96E" font-family="Cormorant Garamond, serif" font-size="16" text-anchor="middle"><text x="150" y="38">XII</text><text x="264" y="155">III</text><text x="150" y="272">VI</text><text x="36" y="155">IX</text></g>
+              <g transform="translate(150, 205)"><circle cx="0" cy="0" r="24" fill="#07090D" stroke="#C9A96E" /><g id="tourbillon-wheel"><line x1="-18" y1="0" x2="18" y2="0" stroke="#C9A96E" /><line x1="0" y1="-18" x2="0" y2="18" stroke="#C9A96E" /></g></g>
+              <text x="150" y="95" fill="#F4F1EA" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="3" text-anchor="middle">ALBERTO CLOCKS</text>
+              <line id="svg-hour-hand" x1="150" y1="150" x2="150" y2="86" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" />
+              <line id="svg-minute-hand" x1="150" y1="150" x2="150" y2="54" stroke="#DFC592" stroke-width="2.6" stroke-linecap="round" />
+              <line id="svg-second-hand" x1="150" y1="168" x2="150" y2="44" stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="py-24 guilloche-bg border-b border-gold/15"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center max-w-3xl mx-auto mb-16"><span class="text-xs uppercase tracking-[0.28em] text-gold font-medium">Curated Horological Universe</span><h2 class="font-serif text-3xl sm:text-5xl text-ivory font-semibold mt-3">Nine Signature Collections</h2></div><div id="home-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div></div></section>
+    <section class="py-24 bg-velvet/60"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-end mb-14"><div><span class="text-xs uppercase tracking-[0.28em] text-gold">Collectors' Choice</span><h2 class="font-serif text-3xl sm:text-5xl text-ivory font-semibold mt-2">Iconic Timepieces</h2></div><a href="pages/products.html" class="btn-outline-gold px-6 py-3 rounded-lg text-xs">View All &amp; Price List &rarr;</a></div><div id="home-popular-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7"></div></div></section>
+  </main>
+  <div id="global-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

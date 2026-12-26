@@ -1,0 +1,1 @@
+ALBERTO CLOCKS — Place custom local watch & clock images inside this folder. All remote photography includes built-in SVG fallbacks.

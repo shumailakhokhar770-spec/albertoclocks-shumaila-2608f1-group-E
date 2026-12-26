@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products & Price List | ALBERTO CLOCKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#08090C', velvet: '#0E1117', gold: { DEFAULT: '#C9A96E', light: '#DFC592', dark: '#9E7F47' }, ivory: '#F4F1EA', silver: '#9CA3AF' },
+          fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body class="antialiased">
+  <div id="global-header"></div>
+  
+  <main class="min-h-screen py-16 guilloche-bg page-fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12"><span class="text-xs uppercase tracking-[0.28em] text-gold">Complete Catalogue</span><h1 class="font-serif text-4xl sm:text-6xl text-ivory font-semibold mt-2">Timepieces &amp; Clocks</h1></div>
+      <div class="bg-velvet/95 border border-gold/25 rounded-2xl p-6 mb-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <input type="text" id="product-search" oninput="applyProductFilters()" placeholder="Search name or model (e.g. AC-TOUR-01)..." class="md:col-span-5 px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm" />
+          <select id="product-category-select" onchange="applyProductFilters()" class="md:col-span-4 px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm">
+            <option value="All">All Collections</option><option>Vintage Watches</option><option>Luxury Watches</option><option>Smart Watches</option><option>Classic Watches</option><option>Sports Watches</option><option>Wall Clocks</option><option>Table Clocks</option><option>Heritage Collection</option><option>Premium Collections</option>
+          </select>
+          <select id="product-sort-select" onchange="applyProductFilters()" class="md:col-span-3 px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm">
+            <option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+        <div id="category-pills-bar" class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gold/15"></div>
+      </div>
+      <p id="product-results-count" class="text-xs text-silver mb-6"></p>
+      <div id="products-catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div id="products-empty-state" class="hidden text-center py-16 rounded-2xl bg-velvet border border-gold/25 my-8"><h3 class="font-serif text-2xl text-ivory">No Matching Timepieces Found</h3><button onclick="resetProductFilters()" class="btn-gold px-6 py-3 rounded-lg text-xs mt-4">Reset Filters</button></div>
+      <div id="official-price-list" class="mt-20 pt-12 border-t border-gold/25">
+        <h2 class="font-serif text-3xl text-ivory font-semibold mb-6">2026 Official Maison Price List</h2>
+        <div class="overflow-x-auto rounded-2xl border border-gold/25 bg-velvet"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-gold/25 bg-obsidian/80 text-[11px] uppercase text-gold"><th class="py-4 px-5">Model</th><th class="py-4 px-5">Name</th><th class="py-4 px-5">Category</th><th class="py-4 px-5 hidden md:table-cell">Movement</th><th class="py-4 px-5 text-right">Price</th><th class="py-4 px-5 text-center">Actions</th></tr></thead><tbody id="price-list-tbody" class="divide-y divide-gold/10 text-sm"></tbody></table></div>
+      </div>
+    </div>
+  </main>
+  <div id="global-footer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
