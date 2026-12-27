@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Locator | Alberto Clocks</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main & Page-Specific Stylesheets -->
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="store-locator.css">
+    <!-- Leaflet (map library) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+
+    <!-- Map styles: loaded last so they win over style.css / store-locator.css -->
+    <style id="map-fix">
+        .map-section { width:100% !important; padding:1.25rem 0 !important; overflow:hidden !important; }
+        .map-section .container { max-width:100% !important; padding-left:12px; padding-right:12px; }
+        #store-map-wrap {
+            position:relative !important; display:block !important;
+            width:100% !important; max-width:100% !important;
+            height:clamp(300px, 60vw, 500px) !important; min-height:300px !important;
+            overflow:hidden !important; border-radius:12px; box-sizing:border-box;
+            background:#0e1117; border:1px solid rgba(201,169,97,.35);
+        }
+        #store-map { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; background:#0e1117; z-index:1; }
+        /* Tailwind/Bootstrap img rules must not shrink map tiles */
+        #store-map img, #store-map .leaflet-tile { max-width:none !important; max-height:none !important; }
+        /* Dark luxury look for the OpenStreetMap tiles */
+        #store-map .leaflet-tile-pane { filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.5); }
+        .store-pin { width:18px; height:18px; border-radius:50%; background:#c9a961; border:3px solid #0e1117; box-shadow:0 0 0 2px #c9a961, 0 4px 12px rgba(0,0,0,.6); }
+        .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:#0e1117; color:#f4f1ea; border:1px solid rgba(201,169,97,.5); }
+        .leaflet-control-attribution { font-size:10px; }
+        .map-open-link {
+            position:absolute; right:10px; bottom:26px; z-index:1000;
+            background:rgba(10,12,18,.9); color:#c9a961; font-size:.75rem;
+            padding:.45rem .8rem; border-radius:6px; text-decoration:none;
+            border:1px solid rgba(201,169,97,.5);
+        }
+        @media (max-width:480px){
+            .map-section .container { padding-left:8px; padding-right:8px; }
+            #store-map-wrap { height:340px !important; border-radius:8px; }
+        }
+    </style>
+</head>
+<body class="luxury-dark-theme">
+
+    <!-- Global Header Placeholder -->
+    <div id="global-header"></div>
+
+    <!-- Main Store Locator Content -->
+    <main class="store-locator-page">
+        
+        <!-- Page Hero / Header Section -->
+        <section class="locator-hero">
+            <div class="container">
+                <span class="locator-subtitle">GLOBAL SALONS</span>
+                <h1 class="locator-title">Find Our Stores</h1>
+                <div class="gold-divider"></div>
+                <p class="locator-description">
+                    Experience the art of fine horology in person. Visit our flagship salons for private consultations, bespoke timepiece viewings, and certified master watchmaker services.
+                </p>
+            </div>
+        </section>
+
+        <!-- Boutiques Grid Section -->
+        <section class="boutiques-section">
+            <div class="container">
+                <!-- Maintained existing ID: boutiques-grid -->
+                <div id="boutiques-grid" class="boutiques-grid">
+                    
+                    <!-- Boutique Card 1: Karachi Flagship -->
+                    <article class="boutique-card" data-location="karachi">
+                        <div class="card-badge">Flagship Salon</div>
+                        <h2 class="boutique-name">Karachi — Clifton Flagship</h2>
+                        <ul class="boutique-details">
+                            <li>
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span>Plot 14-C, Zamzama Boulevard, Phase 5, DHA, Karachi, Pakistan</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <span>+92 21 3583 4910</span>
+                            </li>
+                            <li>
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                <span>Mon – Sat: 11:00 AM – 9:00 PM</span>
+                            </li>
+                        </ul>
+                        <div class="boutique-actions">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Karachi,+Pakistan" target="_blank" rel="noopener noreferrer" class="btn-gold-outline">
+                                <span>Get Directions</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Boutique Card 2: Geneva -->
+                    <article class="boutique-card" data-location="geneva">
+                        <div class="card-badge">Heritage Maison</div>
+                        <h2 class="boutique-name">Geneva — Rue du Rhône</h2>
+                        <ul class="boutique-details">
+                            <li>
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span>Rue du Rhône 42, 1204 Genève, Switzerland</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <span>+41 22 819 04 20</span>
+                            </li>
+                            <li>
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                <span>Mon – Sat: 10:00 AM – 7:00 PM</span>
+                            </li>
+                        </ul>
+                        <div class="boutique-actions">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Rhone+42,+Geneva,+Switzerland" target="_blank" rel="noopener noreferrer" class="btn-gold-outline">
+                                <span>Get Directions</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Boutique Card 3: Dubai -->
+                    <article class="boutique-card" data-location="dubai">
+                        <div class="card-badge">Middle East Boutique</div>
+                        <h2 class="boutique-name">Dubai — DIFC Gate Village</h2>
+                        <ul class="boutique-details">
+                            <li>
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span>Gate Village Building 08, DIFC, Dubai, United Arab Emirates</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <span>+971 4 362 8810</span>
+                            </li>
+                            <li>
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                <span>Daily: 10:00 AM – 10:00 PM</span>
+                            </li>
+                        </ul>
+                        <div class="boutique-actions">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=DIFC+Gate+Village,+Dubai,+UAE" target="_blank" rel="noopener noreferrer" class="btn-gold-outline">
+                                <span>Get Directions</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-wrapper" id="store-map-wrap" data-lat="24.8607" data-lon="67.0011" data-zoom="13">
+                    <div id="store-map" role="img" aria-label="Map showing Alberto Clocks in Karachi, Pakistan"></div>
+                    <noscript>
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=66.95%2C24.82%2C67.06%2C24.90&amp;layer=mapnik&amp;marker=24.8607%2C67.0011" title="Alberto Clocks in Karachi" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+                    </noscript>
+                    <a class="map-open-link" href="https://www.google.com/maps/search/?api=1&query=Karachi,+Pakistan" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                </div>
+
+                <!-- Location Information Below Map -->
+                <div class="location-info-box">
+                    <div class="location-header">
+                        <div class="location-icon-wrap">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        </div>
+                        <div class="location-text">
+                            <h3>Karachi, Pakistan</h3>
+                            <p>
+                                Our primary South Asian salon in Karachi offers private collector lounges, exclusive limited-edition showcases, and authorized after-sales servicing.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="location-cta">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Karachi,+Pakistan" target="_blank" rel="noopener noreferrer" class="btn-gold-solid">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Global Footer Placeholder -->
+<div id="global-footer"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Page JavaScript -->
+<script src="store-locator.js"></script>
+<!-- Leaflet JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+    (function () {
+        var wrap = document.getElementById('store-map-wrap');
+        var el = document.getElementById('store-map');
+        if (!wrap || !el || typeof L === 'undefined') return;
+
+        var lat = parseFloat(wrap.dataset.lat), lon = parseFloat(wrap.dataset.lon);
+        var map = L.map(el, {
+            center: [lat, lon],
+            zoom: parseInt(wrap.dataset.zoom, 10) || 13,
+            scrollWheelZoom: false,          // don't hijack page scrolling
+            dragging: !L.Browser.mobile,     // on phones, one-finger swipe scrolls the page
+            tap: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        L.marker([lat, lon], {
+            icon: L.divIcon({ className: '', html: '<div class="store-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] })
+        }).addTo(map).bindPopup('<strong>Alberto Clocks</strong><br>Karachi, Pakistan');
+
+        // Keep the map correct whenever its box changes size (rotation, resize, DevTools device switch)
+        function fit() { map.invalidateSize(); map.setView([lat, lon], map.getZoom(), { animate: false }); }
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+        window.addEventListener('resize', fit);
+        window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
+        window.addEventListener('load', function () { setTimeout(fit, 100); });
+    })();
+</script>
+
+</body>
+</html>

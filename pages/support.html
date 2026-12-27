@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support | ALBERTO CLOCKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#08090C', velvet: '#0E1117', gold: { DEFAULT: '#C9A96E', light: '#DFC592', dark: '#9E7F47' }, ivory: '#F4F1EA', silver: '#9CA3AF' },
+          fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body class="antialiased">
+  <div id="global-header"></div>
+  
+  <main class="min-h-screen py-16 guilloche-bg page-fade-in">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14"><span class="text-xs uppercase tracking-[0.28em] text-gold">Collector Care</span><h1 class="font-serif text-4xl sm:text-6xl text-ivory font-semibold mt-2">Client Support &amp; FAQs</h1></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14 text-sm text-silver">
+        <div class="luxury-card rounded-2xl p-6"><h3 class="font-serif text-2xl text-gold mb-2">5-Year International Warranty</h3><p>Transferable global manufacture protection across all mechanical and smart calibers.</p></div>
+        <div class="luxury-card rounded-2xl p-6"><h3 class="font-serif text-2xl text-gold mb-2">Insured Armored Delivery</h3><p>Complimentary white-glove Lloyds-insured courier shipping worldwide.</p></div>
+      </div>
+      <div id="support-faq-list" class="space-y-4"></div>
+    </div>
+  </main>
+  <div id="global-footer"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

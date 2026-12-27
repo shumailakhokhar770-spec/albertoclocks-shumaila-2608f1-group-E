@@ -1,0 +1,121 @@
+.locator-hero {
+  padding: 5rem 0 3.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201,169,110,.12), transparent 58%);
+}
+.locator-subtitle {
+  color: #c9a96e;
+  font-size: .75rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.locator-title {
+  margin: .75rem 0 1rem;
+  color: #f4f1ea;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  line-height: 1;
+}
+.gold-divider {
+  width: 70px;
+  height: 1px;
+  margin: 0 auto 1.25rem;
+  background: #c9a96e;
+}
+.locator-description {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #9ca3af;
+  line-height: 1.8;
+}
+.boutiques-section { padding: 2rem 0 4rem; }
+.boutiques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.boutique-card {
+  position: relative;
+  min-height: 280px;
+  padding: 1.75rem;
+  border: 1px solid rgba(201,169,110,.25);
+  border-radius: 1rem;
+  background: #0e1117;
+  transition: border-color .25s ease, transform .25s ease;
+}
+.boutique-card:hover,
+.boutique-card.active-salon {
+  border-color: #c9a96e;
+  transform: translateY(-3px);
+}
+.card-badge {
+  color: #c9a96e;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.boutique-name {
+  margin: .8rem 0 1.25rem;
+  color: #f4f1ea;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+}
+.boutique-details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #9ca3af;
+  font-size: .86rem;
+}
+.boutique-details li {
+  display: flex;
+  gap: .7rem;
+  margin-bottom: .75rem;
+  line-height: 1.6;
+}
+.boutique-details i { width: 16px; color: #c9a96e; margin-top: .2rem; }
+.boutique-actions { margin-top: 1.25rem; }
+.btn-gold-outline,
+.btn-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border-radius: .6rem;
+  padding: .75rem 1rem;
+  text-decoration: none;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.btn-gold-outline { border: 1px solid rgba(201,169,110,.55); color: #c9a96e; }
+.btn-gold-outline:hover { border-color: #c9a96e; color: #f4f1ea; }
+.btn-gold-solid { background: #c9a96e; color: #08090c; font-weight: 700; }
+.map-section { padding: 1rem 0 4rem; }
+.location-info-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(201,169,110,.25);
+  border-radius: .75rem;
+  background: #0e1117;
+}
+.location-header { display: flex; align-items: flex-start; gap: 1rem; }
+.location-icon-wrap { color: #c9a96e; font-size: 1.2rem; }
+.location-text h3 {
+  margin: 0 0 .35rem;
+  color: #f4f1ea;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+}
+.location-text p { max-width: 700px; margin: 0; color: #9ca3af; font-size: .86rem; }
+.location-cta { flex-shrink: 0; }
+@media (max-width: 991px) {
+  .boutiques-grid { grid-template-columns: 1fr; }
+  .boutique-card { min-height: auto; }
+  .location-info-box { align-items: flex-start; flex-direction: column; }
+}
