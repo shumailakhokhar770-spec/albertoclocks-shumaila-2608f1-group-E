@@ -56,6 +56,7 @@ body {
   transform: translateY(-6px); border-color: rgba(201, 169, 110, 0.55);
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(201, 169, 110, 0.18);
 }
+[hidden] { display: none !important; }
 .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
 .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 .modal-panel { transform: scale(0.94) translateY(14px); opacity: 0; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
